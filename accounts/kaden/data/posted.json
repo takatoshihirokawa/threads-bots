@@ -5584,5 +5584,33 @@
     "replyText": "振動とエアのマッサージ付きなのも気になる\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18106354766039291"
+  },
+  {
+    "postedAt": "2026-11-29T22:23:14.338Z",
+    "textSource": "定型文",
+    "hook": "🏆 11月に紹介した中で、レビュー評価が高かったTop5",
+    "template_type": "C",
+    "template_kind": "top",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": null,
+    "has_media": true,
+    "itemCodes": [
+      "bruno-official:10000325",
+      "orlando:10000091",
+      "e-kitchen:10104401",
+      "myhomeshop:10000252",
+      "twinbird:10000059"
+    ],
+    "threadsId": "17915400825595863",
+    "permalink": "https://www.threads.com/@sale_kaden_neko/post/DgV5RZOD3Vk",
+    "replyIds": [
+      "18142652641651647",
+      "18085534526348037",
+      "17916193098486035",
+      "17962613223015077",
+      "18103490339543548"
+    ]
   }
 ]
