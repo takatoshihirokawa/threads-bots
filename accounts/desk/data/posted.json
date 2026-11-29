@@ -3905,5 +3905,33 @@
     "replyText": "Bluetoothと2.4G両対応なのが気になるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18040847417890774"
+  },
+  {
+    "postedAt": "2026-11-29T22:15:03.535Z",
+    "textSource": "定型文",
+    "hook": "🏆 11月に紹介した中で、レビュー評価が高かったTop5",
+    "template_type": "C",
+    "template_kind": "top",
+    "has_price": true,
+    "has_discount_rate": true,
+    "number_in_head": true,
+    "sale_name": null,
+    "has_media": true,
+    "itemCodes": [
+      "ugreen-gear:10001708",
+      "honest-online:10001006",
+      "ugreen-gear:10001426",
+      "hanaro-online-store:10001227",
+      "comfystore:10000022"
+    ],
+    "threadsId": "18470059201189839",
+    "permalink": "https://www.threads.com/@sale_desk_neko/post/DgV4VwYmQWe",
+    "replyIds": [
+      "18062883083583272",
+      "17947712262090372",
+      "18052428980826788",
+      "18083256581392281",
+      "18022451564975735"
+    ]
   }
 ]
