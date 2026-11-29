@@ -5638,5 +5638,33 @@
     "replyText": "4Lの大容量、気ににゃる人はこちらだにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18120178727467066"
+  },
+  {
+    "postedAt": "2026-11-29T22:12:22.626Z",
+    "textSource": "定型文",
+    "hook": "🏆 11月に紹介した中で、レビュー評価が高かったTop5",
+    "template_type": "C",
+    "template_kind": "top",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": null,
+    "has_media": true,
+    "itemCodes": [
+      "housouhiroba:10002653",
+      "moroccanoil:10000064",
+      "mediastage:10002065",
+      "kawaiizou:10000328",
+      "marushige-sweets:10000132"
+    ],
+    "threadsId": "17885997555535069",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgV4CAuo6jS",
+    "replyIds": [
+      "17921733438526838",
+      "18171820426463898",
+      "18476336911140994",
+      "18081566339769126",
+      "18078655925756890"
+    ]
   }
 ]
