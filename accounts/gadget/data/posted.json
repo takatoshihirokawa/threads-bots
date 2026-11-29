@@ -5570,5 +5570,33 @@
     "replyText": "ケースのまま充電できるのも気になるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18243231361318591"
+  },
+  {
+    "postedAt": "2026-11-29T22:19:58.005Z",
+    "textSource": "定型文",
+    "hook": "🏆 11月に紹介した中で、レビュー評価が高かったTop5",
+    "template_type": "C",
+    "template_kind": "top",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": null,
+    "has_media": true,
+    "itemCodes": [
+      "marshall-official:10000034",
+      "shibuya-k2009:10027082",
+      "goodgoodsshop:10000354",
+      "full-house:10000479",
+      "motorbox:10000180"
+    ],
+    "threadsId": "18002195513828961",
+    "permalink": "https://www.threads.com/@sale_gadget_neko/post/DgV44welMWM",
+    "replyIds": [
+      "18655067200019655",
+      "18650406409048403",
+      "18139041799640343",
+      "18198196309396037",
+      "17959606257326509"
+    ]
   }
 ]
