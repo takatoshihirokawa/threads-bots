@@ -5666,5 +5666,26 @@
       "18081566339769126",
       "18078655925756890"
     ]
+  },
+  {
+    "itemCode": "maedayahonpo:10142232",
+    "genre": "お菓子",
+    "price": 1000,
+    "postedAt": "2026-11-30T01:10:43.840Z",
+    "textSource": "AI",
+    "hook": "5と0のつく日、夜のおやつが切れてたにゃ…",
+    "hook_style": "場面",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "5と0のつく日",
+    "has_media": true,
+    "threadsId": "18034677347858220",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgWMaoZFPtI",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00s82xo.hjiaofd3.g00s82xo.hjiaq2ba/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmaedayahonpo%2Fpotatosnack-400_ss%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmaedayahonpo%2Fi%2F10142232%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "味の種類はこちらで見られるにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "17920289220535547"
   }
 ]
