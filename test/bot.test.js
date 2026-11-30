@@ -640,3 +640,15 @@ test('カレンダー：終了日が未発表で開始時刻もない予定は�
   assert.match(text, /・Yahoo!ショッピング 超PayPay祭　12\/18〜\n/);
   assert.doesNotMatch(text, /0:00/);
 });
+
+test('セール期間：エントリー期間・先行セールは取り込まず、同じ終了日の期間は本番だけ残す（2026-11-30）', async () => {
+  const { parsePeriods, mergePeriods } = await import('../src/update-campaigns.js');
+  const html = '<p>エントリー期間 2026年11月28日(土)10:00～2026年12月11日(金)01:59</p><p>ポイントアップ期間 2026年12月3日(木)20:00～2026年12月11日(金)01:59</p><p>スーパーSALEお買い物期間 2026年12月4日(金)20:00～2026年12月11日(金)01:59</p>';
+  assert.deepEqual(parsePeriods(html, '楽天スーパーセール'), [{ name: '楽天スーパーセール', start: '2026-12-04T20:00', end: '2026-12-11T01:59' }]);
+  const current = [
+    { name: '楽天スーパーセール', start: '2026-11-28T10:00', end: '2026-12-11T01:59' },
+    { name: '楽天スーパーセール', start: '2026-12-03T20:00', end: '2026-12-11T01:59' },
+  ];
+  const merged = mergePeriods(current, [{ name: '楽天スーパーセール', start: '2026-12-04T20:00', end: '2026-12-11T01:59' }], new Date('2026-11-30T12:00:00+09:00'));
+  assert.deepEqual(merged.map((p) => p.start), ['2026-12-04T20:00']);
+});

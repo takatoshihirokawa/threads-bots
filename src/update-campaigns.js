@@ -26,9 +26,17 @@ function toText(html) {
 const RANGE =
   /(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*[（(][^)）]{1,3}[)）]\s*(\d{1,2}):(\d{2})\s*[～〜~ー－-]\s*(?:(\d{4})年\s*)?(\d{1,2})月\s*(\d{1,2})日\s*[（(][^)）]{1,3}[)）]\s*(\d{1,2}):(\d{2})/g;
 
+// 期間の直前にこの言葉があるものは、お買い物の期間ではない（エントリー期間・一部の人だけの先行セールなど）。
+// 2026-12 のスーパーセールで「エントリー期間 11/28〜」「（楽天モバイル限定の）ポイントアップ期間 12/3〜」を
+// セール期間として取り込み、12月のカレンダーにスーパーセールが3回並んだ
+const NOT_SHOPPING = /エントリー|ポイントアップ期間|先行|申込|申し込み|応募/;
+
 export function parsePeriods(html, name) {
   const found = new Map();
-  for (const m of toText(html).matchAll(RANGE)) {
+  const text = toText(html);
+  for (const m of text.matchAll(RANGE)) {
+    const before = text.slice(Math.max(0, m.index - 20), m.index);
+    if (NOT_SHOPPING.test(before)) continue;
     const [, y1, mo1, d1, h1, mi1, y2, mo2, d2, h2, mi2] = m;
     // 年をまたぐ期間（12月〜1月）で終了側の年が省略されている場合に対応
     const endYear = y2 || (Number(mo2) < Number(mo1) ? Number(y1) + 1 : y1);
@@ -38,7 +46,18 @@ export function parsePeriods(html, name) {
     if (days <= 0 || days > 14) continue; // セールらしくない長さの期間（エントリー期間など）は除く
     found.set(start, { name, start, end });
   }
-  return [...found.values()];
+  return latestStartPerEnd([...found.values()]);
+}
+
+// 同じ名前・同じ終了日時の期間が複数あるときは、開始がいちばん遅いもの（本番のお買い物期間）だけを残す
+export function latestStartPerEnd(periods) {
+  const byKey = new Map();
+  for (const p of periods) {
+    const key = `${p.name}|${p.end}`;
+    const cur = byKey.get(key);
+    if (!cur || p.start > cur.start) byKey.set(key, p);
+  }
+  return [...byKey.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
 export function mergePeriods(current, incoming, now = new Date()) {
@@ -48,9 +67,7 @@ export function mergePeriods(current, incoming, now = new Date()) {
     byStart.set(p.start, existing ? { ...existing, end: p.end } : p);
   }
   const keepAfter = now - KEEP_ENDED_DAYS * 86400000;
-  return [...byStart.values()]
-    .filter((p) => new Date(`${p.end}:00+09:00`) >= keepAfter)
-    .sort((a, b) => a.start.localeCompare(b.start));
+  return latestStartPerEnd([...byStart.values()].filter((p) => new Date(`${p.end}:00+09:00`) >= keepAfter));
 }
 
 // 楽天のセール期間は全アカウント共通なので、ページは1回だけ読み、accounts/ の全アカウントの config.json に書く
