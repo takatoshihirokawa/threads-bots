@@ -5792,5 +5792,19 @@
     "replyText": "太さと食べごたえはこちらで見られるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "17995535061118205"
+  },
+  {
+    "postedAt": "2026-11-30T22:12:26.069Z",
+    "textSource": "定型文",
+    "hook": "📅 12月のセールカレンダー",
+    "template_type": "C",
+    "template_kind": "calendar",
+    "has_price": false,
+    "has_discount_rate": true,
+    "number_in_head": true,
+    "sale_name": null,
+    "has_media": false,
+    "threadsId": "17959363614268820",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgYcxBxH95f"
   }
 ]
