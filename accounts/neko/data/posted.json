@@ -5771,5 +5771,26 @@
     "replyText": "1本で水まわりを任せられるか見てみてにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18134783218698527"
+  },
+  {
+    "itemCode": "konpirayahanbai:10000115",
+    "genre": "食品",
+    "price": 1200,
+    "postedAt": "2026-11-30T13:11:44.499Z",
+    "textSource": "AI",
+    "hook": "5と0のつく日、鍋の〆に何を入れるか迷ってないかにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": true,
+    "number_in_head": true,
+    "sale_name": "5と0のつく日",
+    "has_media": true,
+    "threadsId": "18104123351394280",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgXe6jKlk7V",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00qe3qo.hjiao828.g00qe3qo.hjiaq1e1/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkonpirayahanbai%2Ffuto-3pa%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkonpirayahanbai%2Fi%2F10000115%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "太さと食べごたえはこちらで見られるにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "17995535061118205"
   }
 ]
