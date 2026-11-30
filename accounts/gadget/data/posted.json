@@ -5724,5 +5724,19 @@
     "replyText": "対応サイズはこちらで見られるにゃん\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18187059739426611"
+  },
+  {
+    "postedAt": "2026-11-30T22:19:52.808Z",
+    "textSource": "定型文",
+    "hook": "📅 12月のセールカレンダー",
+    "template_type": "C",
+    "template_kind": "calendar",
+    "has_price": false,
+    "has_discount_rate": true,
+    "number_in_head": true,
+    "sale_name": null,
+    "has_media": false,
+    "threadsId": "18066666365800245",
+    "permalink": "https://www.threads.com/@sale_gadget_neko/post/DgYdni2CfBE"
   }
 ]
