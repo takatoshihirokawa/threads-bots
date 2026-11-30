@@ -39,9 +39,13 @@ const pickFrom = (list, random) => list[Math.floor(random() * list.length)];
 
 // 定型文（AIが使えないとき用）。共感の一言とリプライの一言は config.json の persona.template に書く。
 // A型（セール速報）：1行目 セール名＋数字 → 2行目 商品名＋価格 → 3行目 共感
-export function templatePost(item, { groupLabel, template, now = new Date(), random = Math.random, sale = null } = {}) {
+// recentHooks：直近2日の投稿の1行目。同じ共感の一言を2日以内にくり返さない（2026-11-30 Muse の提案 P02）。
+// 全部使っていたら、使ったものの中から選ぶ
+export function templatePost(item, { groupLabel, template, now = new Date(), random = Math.random, sale = null, recentHooks = [] } = {}) {
   const end = parseJst(item.saleEnd);
-  const empathy = pickFrom(template.empathy[groupLabel] || template.empathy_default, random);
+  const candidates = template.empathy[groupLabel] || template.empathy_default;
+  const unused = candidates.filter((c) => !recentHooks.includes(c));
+  const empathy = pickFrom(unused.length ? unused : candidates, random);
   // 1行目は場面から入る一言（persona.template.empathy）。セール名と数字は2行目に入れる
   // （セール名＋数字だけの1行目はカタログのように見えるため。2026-11-23 Muse の提案 P01）
   const saleLabel = sale ? sale.name : end && end > now ? `${formatEnd(end)}までのセール` : null;

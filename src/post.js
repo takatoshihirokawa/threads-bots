@@ -352,7 +352,13 @@ async function postItem(env, { type, item, experience }) {
   post ??=
     type === 'B'
       ? reviewTemplatePost(experience, { template: config.persona.template })
-      : templatePost(item, { groupLabel: group.label, template: config.persona.template, now, sale: named });
+      : templatePost(item, {
+          groupLabel: group.label,
+          template: config.persona.template,
+          now,
+          sale: named,
+          recentHooks: posted.filter((p) => now - new Date(p.postedAt) < 2 * 24 * 3600 * 1000).map((p) => p.hook),
+        });
 
   const tag = posting.use_topic_tag ? group.tag || posting.topic_tag : null;
   // 決まった行：B型は「いまの価格」、セール連動ならセール名と期間

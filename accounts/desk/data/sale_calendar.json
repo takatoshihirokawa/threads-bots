@@ -22,5 +22,13 @@
     "end": "2026-12-07T23:59",
     "summary": "年内最後のビッグセール、8日間",
     "source_url": "https://www.aboutamazon.jp/news/retail/amazon-black-friday-2026"
+  },
+  {
+    "store": "Yahoo!ショッピング",
+    "name": "超PayPay祭",
+    "start": "2026-12-18T00:00",
+    "date_only": true,
+    "summary": "最大21％付与の大型セール（終了日は未発表）",
+    "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/blackfriday/"
   }
 ]

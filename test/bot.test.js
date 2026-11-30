@@ -622,3 +622,21 @@ test('場面型の1行目に「？」があれば不合格（2026-11-23 P03）',
   assert.match(checkPost(post, item, { factsText: '6 2980', hookStyle: '場面' }), /場面型なのに/);
   assert.equal(checkPost(post, item, { factsText: '6 2980', hookStyle: '問いかけ' }), null);
 });
+
+test('定型文：直近2日に使った共感の一言はくり返さない（2026-11-30 P02）', () => {
+  const template = { empathy: { 日用品: ['一言A', '一言B'] }, closing: ['見てね'] };
+  const item = normalize(raw());
+  for (let i = 0; i < 5; i++) {
+    assert.equal(templatePost(item, { groupLabel: '日用品', template, recentHooks: ['一言A'], random: Math.random }).parent.split('\n')[0], '一言B');
+  }
+  // 全部使っていたら、その中から選ぶ
+  assert.ok(['一言A', '一言B'].includes(templatePost(item, { groupLabel: '日用品', template, recentHooks: ['一言A', '一言B'] }).parent.split('\n')[0]));
+});
+
+test('カレンダー：終了日が未発表で開始時刻もない予定は、開始日だけで載せる（2026-11-30 P03）', () => {
+  const extra = [{ store: 'Yahoo!ショッピング', name: '超PayPay祭', start: '2026-12-18T00:00', date_only: true, summary: '最大21％付与' }];
+  const { text, eventCount } = calendarPost({ extra, now: new Date('2026-12-01T07:00:00+09:00') });
+  assert.equal(eventCount, 1);
+  assert.match(text, /・Yahoo!ショッピング 超PayPay祭　12\/18〜\n/);
+  assert.doesNotMatch(text, /0:00/);
+});

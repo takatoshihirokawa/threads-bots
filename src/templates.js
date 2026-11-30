@@ -118,11 +118,15 @@ export function calendarPost({ periods = [], extra = [], boostDays, now = new Da
   const monthNo = jst(now).getUTCMonth() + 1;
   const events = [...periods.map((p) => ({ store: '楽天', ...p })), ...extra]
     .map((e) => ({ ...e, s: parseJst(e.start), e: parseJst(e.end) }))
-    .filter((e) => e.s && e.e && (jstMonth(e.s) === month || jstMonth(e.e) === month))
+    // 終了日時が発表されていない予定（end なし）は、開始日だけで載せる
+    .filter((e) => e.s && (jstMonth(e.s) === month || (e.e && jstMonth(e.e) === month)))
     .sort((a, b) => a.s - b.s);
   const lines = [`📅 ${monthNo}月のセールカレンダー`, ''];
   for (const e of events) {
-    lines.push(`・${e.store ? `${e.store} ` : ''}${e.name}　${formatJst(e.s)}〜${formatJst(e.e)}`);
+    // date_only：開始の時刻が発表されていない予定は、日付だけを書く（推測で「0:00」と書かない）
+    const startText = e.date_only ? formatJst(e.s).split(' ')[0] : formatJst(e.s);
+    const endText = e.e ? formatJst(e.e) : '';
+    lines.push(`・${e.store ? `${e.store} ` : ''}${e.name}　${startText}〜${endText}`);
     if (e.summary) lines.push(`　${e.summary}`);
   }
   if (boostDays?.days?.length) lines.push(`・楽天 5と0のつく日　${boostDays.days.join('・')}日`);
