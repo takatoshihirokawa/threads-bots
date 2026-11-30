@@ -5687,5 +5687,26 @@
     "replyText": "味の種類はこちらで見られるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "17920289220535547"
+  },
+  {
+    "itemCode": "ykservice:10002266",
+    "genre": "お菓子",
+    "price": 1580,
+    "postedAt": "2026-11-30T03:11:23.258Z",
+    "textSource": "AI",
+    "hook": "5と0のつく日、お茶の時間に口さみしいにゃ…",
+    "hook_style": "場面",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "5と0のつく日",
+    "has_media": true,
+    "threadsId": "18117901016145942",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgWaNpdDtLt",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00qdeho.hjiaoa22.g00qdeho.hjiaq992/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fykservice%2Fsm00010398%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fykservice%2Fi%2F10002266%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "レビュー4.28、65件の声はこちらにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "17954800875445343"
   }
 ]
