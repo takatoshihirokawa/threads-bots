@@ -6046,5 +6046,26 @@
     "replyText": "容量やメニューはこちらで見られるよ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "17973854076191193"
+  },
+  {
+    "itemCode": "cado-shop:10000070",
+    "genre": "生活家電",
+    "price": 16500,
+    "postedAt": "2026-12-03T22:22:21.713Z",
+    "textSource": "AI",
+    "hook": "5と0のつく日の前に、布団乾燥機もう出したにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": true,
+    "number_in_head": true,
+    "sale_name": "5と0のつく日",
+    "has_media": true,
+    "threadsId": "17889520089627246",
+    "permalink": "https://www.threads.com/@sale_kaden_neko/post/DggMU52D-7H",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00ukrqo.hjiaod89.g00ukrqo.hjiaq6c0/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcado-shop%2Ffen-l01%2F&rafcid=wsc_i_ra_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "明日は5と0のつく日、送料無料だよ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18183045031478023"
   }
 ]
