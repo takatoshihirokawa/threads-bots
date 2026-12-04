@@ -6067,5 +6067,26 @@
     "replyText": "明日は5と0のつく日、送料無料だよ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18183045031478023"
+  },
+  {
+    "itemCode": "meijo:10000000",
+    "genre": "季節・空調",
+    "price": 2380,
+    "postedAt": "2026-12-04T01:23:30.745Z",
+    "textSource": "AI",
+    "hook": "明日は5と0のつく日、乾燥対策の加湿器もう用意したにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "5と0のつく日",
+    "has_media": true,
+    "threadsId": "18223870114351385",
+    "permalink": "https://www.threads.com/@sale_kaden_neko/post/DgghDAFoMkE",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00uncuo.hjiaoe87.g00uncuo.hjiaq829/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fmeijo%2Fjsq01%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fmeijo%2Fi%2F10000000%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "サイズ感はこちらで見られるよ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18121299446048268"
   }
 ]
