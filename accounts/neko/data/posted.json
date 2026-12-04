@@ -6205,5 +6205,26 @@
     "replyText": "味の種類を選べるみたいだにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "17884554837631251"
+  },
+  {
+    "itemCode": "hanafu:10000298",
+    "genre": "美容・衛生",
+    "price": 1100,
+    "postedAt": "2026-12-04T12:12:22.930Z",
+    "textSource": "AI",
+    "hook": "楽天スーパーセール中、布ナプキンのずれが気になるにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "楽天スーパーセール",
+    "has_media": true,
+    "threadsId": "18113850728264499",
+    "permalink": "https://www.threads.com/@sale_neko/post/DghrTuAmz4F",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00s4gfo.hjiao621.g00s4gfo.hjiaqe5b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhanafu%2Fhol-025%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhanafu%2Fi%2F10000298%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "色柄おまかせなのがちょっと楽しみだにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18039535532909250"
   }
 ]
