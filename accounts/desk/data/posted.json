@@ -4283,5 +4283,26 @@
     "replyText": "1mと2mが2本ずつ入ってるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "17951948949348315"
+  },
+  {
+    "itemCode": "emeet-creative:10000020",
+    "genre": "PC周辺",
+    "price": 1999,
+    "postedAt": "2026-12-04T03:15:03.277Z",
+    "textSource": "AI",
+    "hook": "明日は5と0のつく日だけど、会議の映り気にならないにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "5と0のつく日",
+    "has_media": true,
+    "threadsId": "18061620008808124",
+    "permalink": "https://www.threads.com/@sale_desk_neko/post/Dggtz-IIHxC",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00up6io.hjiao28e.g00up6io.hjiaq1b8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femeet-creative%2Fc960%2F&rafcid=wsc_i_ra_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "USB接続だけで使えるのがいいにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18114275708266142"
   }
 ]
