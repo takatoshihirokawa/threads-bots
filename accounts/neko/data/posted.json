@@ -6268,5 +6268,26 @@
     "replyText": "無香料で置き型、使える場所を見てみるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18110083331377301"
+  },
+  {
+    "itemCode": "qgift:10000025",
+    "genre": "食品",
+    "price": 1100,
+    "postedAt": "2026-12-05T01:12:15.563Z",
+    "textSource": "AI",
+    "hook": "帰り道に寒さが身にしみる夜、楽天スーパーセールで麺を探すにゃ",
+    "hook_style": "場面",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "楽天スーパーセール",
+    "has_media": true,
+    "threadsId": "18003824715051163",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgjEkdGDjjG",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00us43o.hjiaobac.g00us43o.hjiaqac6/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fqgift%2Fmoroheiya06%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fqgift%2Fi%2F10000025%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "レビュー4.80（85件）が気になるにゃ🍜\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18027560801714398"
   }
 ]
