@@ -6373,5 +6373,26 @@
     "replyText": "本数が選べるのがうれしいにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18135643042819063"
+  },
+  {
+    "itemCode": "rakuten24:11148573",
+    "genre": "日用品",
+    "price": 5243,
+    "postedAt": "2026-12-05T13:10:33.926Z",
+    "textSource": "AI",
+    "hook": "楽天スーパーセール中、柔軟剤の詰め替え切れそうにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "楽天スーパーセール",
+    "has_media": true,
+    "threadsId": "17891774814689875",
+    "permalink": "https://www.threads.com/@sale_neko/post/DgkWwTAkRND",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00r136o.hjiaoc32.g00r136o.hjiaq5f8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F404953%2F&rafcid=wsc_i_ra_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "4袋入りは送料別だから、リンク先で確認してにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18140382919630317"
   }
 ]
