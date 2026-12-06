@@ -6424,5 +6424,26 @@
     "replyText": "サイズ感はこちらで見られるよ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "17951400054361632"
+  },
+  {
+    "itemCode": "uwant-shop:10000000",
+    "genre": "生活家電",
+    "price": 18598,
+    "postedAt": "2026-12-06T11:23:50.242Z",
+    "textSource": "AI",
+    "hook": "楽天スーパーセール中、ソファの汚れ放置してないにゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "楽天スーパーセール",
+    "has_media": true,
+    "threadsId": "18124257457969887",
+    "permalink": "https://www.threads.com/@sale_kaden_neko/post/DgmvVNoG02f",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00udh9o.hjiaoedc.g00udh9o.hjiaqa2d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fuwant-shop%2Fb100%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fuwant-shop%2Fi%2F10000000%2F&rafcid=wsc_i_is_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "付属ブラシの種類はこちらで見られるよ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18024797063728729"
   }
 ]
