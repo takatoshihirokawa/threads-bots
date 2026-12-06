@@ -6520,5 +6520,26 @@
     "replyText": "芯なしだからゴミも減らせるにゃ\n【PR】商品ページはこちら👇",
     "replyPending": false,
     "replyId": "18113127752274121"
+  },
+  {
+    "itemCode": "santarosa:10000568",
+    "genre": "食品",
+    "price": 1199,
+    "postedAt": "2026-12-06T13:10:26.376Z",
+    "textSource": "AI",
+    "hook": "楽天スーパーセール中、朝のトーストにひと振りしたくなる夜にゃ？",
+    "hook_style": "問いかけ",
+    "template_type": "A",
+    "has_price": true,
+    "has_discount_rate": false,
+    "number_in_head": true,
+    "sale_name": "楽天スーパーセール",
+    "has_media": true,
+    "threadsId": "18112302734288445",
+    "permalink": "https://www.threads.com/@sale_neko/post/Dgm7i6LIQzT",
+    "url": "https://hb.afl.rakuten.co.jp/hgc/g00qqlqo.hjiaoab1.g00qqlqo.hjiaq85d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsantarosa%2Fspice_cinnamon_p100%2F&rafcid=wsc_i_ra_b3849184-7557-44c6-b39d-b125169c4106",
+    "replyText": "レビュー4.74（3003件）が気になるにゃ\n【PR】商品ページはこちら👇",
+    "replyPending": false,
+    "replyId": "18101573906537938"
   }
 ]
