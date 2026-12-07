@@ -55,6 +55,11 @@ export function chooseTemplate({ posted, templates = {}, now = new Date(), exper
   if (t.C?.enabled !== false && (forced === 'C-calendar' || (!forced && jst(now).getUTCDate() === (t.C?.calendar_day ?? 1) && !postedThisMonth(posted, 'C', 'calendar', now)))) {
     return { type: 'C', kind: 'calendar' };
   }
+  // 月中（mid_calendar_day）は、残りのセールだけを載せたカレンダーの更新版（2026-12-07 Muse の提案 P01）
+  const midDay = t.C?.mid_calendar_day;
+  if (t.C?.enabled !== false && midDay && (forced === 'C-calendar-mid' || (!forced && jst(now).getUTCDate() === midDay && !postedThisMonth(posted, 'C', 'calendar_mid', now)))) {
+    return { type: 'C', kind: 'calendar_mid' };
+  }
   const topMin = t.C?.top_min ?? 3;
   if (t.C?.enabled !== false && (forced === 'C-top' || (!forced && isLastDayOfMonth(now) && !postedThisMonth(posted, 'C', 'top', now) && itemsThisMonth(posted, now).length >= topMin))) {
     return { type: 'C', kind: 'top' };
@@ -113,15 +118,18 @@ export function priceLine(item, now = new Date()) {
 
 // 月初のセールカレンダー。楽天の期間（config.json の campaign.periods、自動取得）と、
 // data/sale_calendar.json に人が書いた予定（Amazon など）をまとめる。日程は推測で書かない。
-export function calendarPost({ periods = [], extra = [], boostDays, now = new Date(), closing }) {
+// remaining：月中の更新版。もう終わったセールは載せず、5と0のつく日も今日以降だけにする
+export function calendarPost({ periods = [], extra = [], boostDays, now = new Date(), closing, remaining = false }) {
   const month = jstMonth(now);
   const monthNo = jst(now).getUTCMonth() + 1;
+  const today = jst(now).getUTCDate();
   const events = [...periods.map((p) => ({ store: '楽天', ...p })), ...extra]
     .map((e) => ({ ...e, s: parseJst(e.start), e: parseJst(e.end) }))
     // 終了日時が発表されていない予定（end なし）は、開始日だけで載せる
     .filter((e) => e.s && (jstMonth(e.s) === month || (e.e && jstMonth(e.e) === month)))
+    .filter((e) => !remaining || (e.e ? e.e >= now : jstMonth(e.s) === month))
     .sort((a, b) => a.s - b.s);
-  const lines = [`📅 ${monthNo}月のセールカレンダー`, ''];
+  const lines = [remaining ? `📅 ${monthNo}月後半のセールカレンダー（${today}日時点の更新版）` : `📅 ${monthNo}月のセールカレンダー`, ''];
   for (const e of events) {
     // date_only：開始の時刻が発表されていない予定は、日付だけを書く（推測で「0:00」と書かない）
     const startText = e.date_only ? formatJst(e.s).split(' ')[0] : formatJst(e.s);
@@ -129,7 +137,8 @@ export function calendarPost({ periods = [], extra = [], boostDays, now = new Da
     lines.push(`・${e.store ? `${e.store} ` : ''}${e.name}　${startText}〜${endText}`);
     if (e.summary) lines.push(`　${e.summary}`);
   }
-  if (boostDays?.days?.length) lines.push(`・楽天 5と0のつく日　${boostDays.days.join('・')}日`);
+  const boost = (boostDays?.days || []).filter((d) => !remaining || d >= today);
+  if (boost.length) lines.push(`・楽天 5と0のつく日　${boost.join('・')}日`);
   if (events.length === 0) lines.push('（ほかの大きなセールは、日程が発表されたらお知らせします）');
   lines.push('', '日程は各ストアの発表をもとにしています。変更になることがあります。');
   if (closing) lines.push(closing);

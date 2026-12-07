@@ -71,8 +71,25 @@ export function inSeason(groups, now = new Date()) {
 }
 
 // 投稿回数に応じてグループを順番に回し、グループ内のジャンルも順番に回す
+// グループに weight（重み）があれば、その分だけ多く順番が回ってくる（2026-12-07 Muse の提案 P03）。
+// 例：キッチン3・生活2・季節1 → キッチン・生活・季節・キッチン・生活・キッチン の順
+export function rotationOrder(groups) {
+  const left = groups.map((g) => Math.max(1, Math.round(g.weight ?? 1)));
+  const order = [];
+  while (left.some((n) => n > 0)) {
+    groups.forEach((g, i) => {
+      if (left[i] > 0) {
+        order.push(g);
+        left[i]--;
+      }
+    });
+  }
+  return order;
+}
+
 export function genreFor(posted, groups) {
-  const group = groups[posted.length % groups.length];
+  const order = rotationOrder(groups);
+  const group = order[posted.length % order.length];
   const inGroup = posted.filter((p) => p.genre === group.label).length;
   return { group, genre: group.items[inGroup % group.items.length] };
 }

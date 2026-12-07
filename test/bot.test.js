@@ -367,7 +367,7 @@ const rec = (over = {}) => ({ itemCode: 'x', postedAt: '2026-10-20T03:00:00Z', t
 
 test('chooseTemplate: ふだんは A。体験メモがあれば3本に1回 B', () => {
   const t = config.templates;
-  const mid = new Date('2026-10-15T12:00:00+09:00');
+  const mid = new Date('2026-10-14T12:00:00+09:00');
   assert.equal(chooseTemplate({ posted: [], templates: t, now: mid }).type, 'A');
   const exp = [{ itemCode: 'shop:1', group: '日用品', used_for: '3か月', good: ['軽い'], bad: '色が少ない' }];
   assert.equal(chooseTemplate({ posted: [], templates: t, now: mid, experiences: exp }).type, 'B');
@@ -394,7 +394,7 @@ test('chooseTemplate: 月初はカレンダー、月末は（3件以上紹介し
 
 test('chooseTemplate: D は有効で写真があるときだけ、5本に1回。古い写真から使う', () => {
   const t = { ...config.templates, D: { enabled: true, every: 5 } };
-  const mid = new Date('2026-10-15T12:00:00+09:00');
+  const mid = new Date('2026-10-14T12:00:00+09:00');
   const photos = [{ image_url: 'https://x/1.jpg' }, { image_url: 'https://x/2.jpg' }];
   assert.equal(chooseTemplate({ posted: [], templates: { ...t, D: { enabled: false } }, now: mid, photos }).type, 'A');
   const d = chooseTemplate({ posted: [], templates: t, now: mid, photos });
@@ -651,4 +651,44 @@ test('セール期間：エントリー期間・先行セールは取り込ま�
   ];
   const merged = mergePeriods(current, [{ name: '楽天スーパーセール', start: '2026-12-04T20:00', end: '2026-12-11T01:59' }], new Date('2026-11-30T12:00:00+09:00'));
   assert.deepEqual(merged.map((p) => p.start), ['2026-12-04T20:00']);
+});
+
+test('ジャンルの重み：キッチン3・生活2・季節1 の順番で回る（2026-12-07 P03）', async () => {
+  const { rotationOrder, genreFor } = await import('../src/select.js');
+  const g = (label, weight) => ({ label, weight, items: [{ id: 1, name: label }] });
+  const groups = [g('キッチン', 3), g('生活', 2), g('季節', 1)];
+  assert.deepEqual(rotationOrder(groups).map((x) => x.label), ['キッチン', '生活', '季節', 'キッチン', '生活', 'キッチン']);
+  const counts = {};
+  for (let n = 0; n < 42; n++) {
+    const { group } = genreFor(Array(n).fill({}), groups);
+    counts[group.label] = (counts[group.label] || 0) + 1;
+  }
+  assert.deepEqual(counts, { キッチン: 21, 生活: 14, 季節: 7 });
+  assert.deepEqual(rotationOrder([g('A'), g('B')]).map((x) => x.label), ['A', 'B']);
+});
+
+test('月中のカレンダー：15日に1回、終わったセールは載せない（2026-12-07 P01）', () => {
+  const templates = { C: { enabled: true, calendar_day: 1, mid_calendar_day: 15 } };
+  const mid = new Date('2026-12-15T07:00:00+09:00');
+  assert.deepEqual(chooseTemplate({ posted: [], templates, now: mid }), { type: 'C', kind: 'calendar_mid' });
+  const done = [{ template_type: 'C', template_kind: 'calendar_mid', postedAt: '2026-12-14T22:10:00Z' }];
+  assert.equal(chooseTemplate({ posted: done, templates, now: mid }).type, 'A');
+  const periods = [{ name: '楽天スーパーセール', start: '2026-12-04T20:00', end: '2026-12-11T01:59' }];
+  const extra = [{ store: 'Yahoo!ショッピング', name: '超PayPay祭', start: '2026-12-18T00:00', date_only: true }];
+  const { text } = calendarPost({ periods, extra, boostDays: { days: [5, 10, 15, 20, 25, 30] }, now: mid, remaining: true });
+  assert.match(text, /^📅 12月後半のセールカレンダー（15日時点の更新版）/);
+  assert.doesNotMatch(text, /スーパーセール/);
+  assert.match(text, /超PayPay祭　12\/18〜/);
+  assert.match(text, /5と0のつく日　15・20・25・30日/);
+});
+
+test('20時台のA型は4行目に二択の質問（2026-12-07 P02）', () => {
+  const item = normalize(raw());
+  const base = '洗剤の詰め替え6個セットが2,980円\n重いのに玄関まで届く\n送料無料なのも助かる';
+  const opts = { factsText: '6 2980' };
+  assert.match(checkPost({ parent: base, reply: '見てね' }, item, { ...opts, prime: true }), /二択の質問/);
+  assert.equal(checkPost({ parent: base + '\n洗うのは朝派？夜派？', reply: '見てね' }, item, { ...opts, prime: true }), null);
+  assert.match(checkPost({ parent: base + '\n洗うのは朝派？夜派？', reply: '見てね' }, item, opts), /4行ある|行ある/);
+  assert.match(buildSystemPrompt(persona, 'A', { prime: true }), /二択の質問/);
+  assert.doesNotMatch(buildSystemPrompt(persona, 'A'), /二択の質問/);
 });

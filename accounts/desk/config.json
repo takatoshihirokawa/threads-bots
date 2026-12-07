@@ -230,7 +230,8 @@
       "enabled": true,
       "calendar_day": 1,
       "top_count": 5,
-      "top_min": 3
+      "top_min": 3,
+      "mid_calendar_day": 15
     },
     "D": {
       "enabled": true,

@@ -253,7 +253,7 @@ async function main() {
   console.log(`今回の投稿の型：${choice.type}${choice.kind ? `（${choice.kind}）` : ''}`);
   const env = { config, posted, now, dryRun, userId, token, ctx, sale, boost, slot, experiences };
 
-  if (choice.type === 'C' && choice.kind === 'calendar') return postCalendar(env);
+  if (choice.type === 'C' && (choice.kind === 'calendar' || choice.kind === 'calendar_mid')) return postCalendar(env, choice.kind);
   if (choice.type === 'C' && choice.kind === 'top' && (await postTop(env))) return;
   if (choice.type === 'D') return postQuestion(env, choice.photo);
   let item = null;
@@ -341,6 +341,7 @@ async function postItem(env, { type, item, experience }) {
         type,
         sale: named,
         experience,
+        prime: env.slot === 'prime',
       });
     } catch (e) {
       console.log(`AIで投稿文を作れなかったため、定型文を使います：${e.message}`);
@@ -435,9 +436,10 @@ async function publishPlain(env, { type, kind, text, imageUrls = [], extraRecord
 }
 
 // C：月初のセールカレンダー
-async function postCalendar(env) {
+async function postCalendar(env, kind = 'calendar') {
   const { config, now } = env;
   const { text, eventCount } = calendarPost({
+    remaining: kind === 'calendar_mid',
     periods: config.campaign.periods,
     extra: await readData('sale_calendar.json'),
     boostDays: config.campaign.boost_days,
@@ -445,7 +447,7 @@ async function postCalendar(env) {
     closing: config.templates?.C?.calendar_closing,
   });
   console.log(`カレンダーに載せるセール：${eventCount}件`);
-  return publishPlain(env, { type: 'C', kind: 'calendar', text });
+  return publishPlain(env, { type: 'C', kind, text });
 }
 
 // C：月末のまとめ。紹介した商品を取り直して（いまの価格・評価）上位を並べる。足りなければ false（A型にする）

@@ -17,7 +17,7 @@ const SEPARATOR = '---';
 const bullets = (list) => (list || []).map((s) => `- ${s}`).join('\n');
 
 // type：'A'（セール速報型・商品紹介）か 'B'（実体験レビュー型。人が書いた体験メモがあるときだけ）
-export function buildSystemPrompt(persona, type = 'A') {
+export function buildSystemPrompt(persona, type = 'A', options = {}) {
   const review = type === 'B';
   const body = review
     ? `# 親投稿の本文（実体験レビュー）
@@ -67,7 +67,11 @@ ${review ? '- 体験メモにない体験談・感想（メモにない期間・
 - 商品データにない数字。数字は商品データ（商品名・価格・レビュー・セール終了日時${persona.use_spec ? '・商品説明' : ''}${review ? '・体験メモ' : ''}）に書いてあるものだけを使う。
 ${bullets(persona.avoid)}
 
-# 出力
+${options.prime && !review ? `# 20時台の投稿だけ
+- 親投稿の本文の最後に、4行目として**返信しやすい二択の質問**を1行入れる。商品ジャンルに沿った生活の場面の選択肢にする（例：「使うなら朝派？夜派？」「置くなら机の上？足元？」）。「？」で終える。
+- 体験談・効果効能・データにない数字は、質問の中でも使わない。
+
+` : ''}# 出力
 親投稿の本文、「${SEPARATOR}」だけの行、リプライの一言、の順に出力する。前置き・説明・かぎかっこは付けない。`;
 }
 
@@ -164,14 +168,17 @@ export function stripSale(line, saleName = null) {
 export function checkPost(
   post,
   item,
-  { factsText = '', extraBanned = [], mustInclude = null, recentHooks = [], type = 'A', saleName = null, hookStyle = null } = {},
+  { factsText = '', extraBanned = [], mustInclude = null, recentHooks = [], type = 'A', saleName = null, hookStyle = null, prime = false } = {},
 ) {
   if (!post) return `「${SEPARATOR}」で親投稿とリプライに分かれていない`;
   const { parent, reply } = post;
-  const maxLines = type === 'B' ? 5 : 3;
-  const maxLen = type === 'B' ? 200 : 120;
+  // 20時台のA型は、4行目に二択の質問を入れる（2026-12-07 P02）
+  const primeQuestion = prime && type === 'A';
+  const maxLines = type === 'B' ? 5 : primeQuestion ? 4 : 3;
+  const maxLen = type === 'B' ? 200 : primeQuestion ? 160 : 120;
   if (lines(parent).length > maxLines) return `親投稿が${lines(parent).length}行ある（${maxLines}行まで）`;
   if (parent.length < 20 || parent.length > maxLen) return `親投稿の文字数が範囲外（${parent.length}文字。20〜${maxLen}文字）`;
+  if (primeQuestion && (lines(parent).length !== 4 || !/[?？]/.test(lines(parent).at(-1)))) return '20時台は4行目に「？」で終わる二択の質問を入れる';
   if (lines(reply).length !== 1 || reply.length > 40) return `リプライの一言が長い（1行・40文字まで）`;
   // 冒頭1〜2行に具体的な数字（価格・ポイント倍率・期間など）を入れる
   if (!/\d/.test(lines(parent).slice(0, 2).join(''))) return '冒頭の2行に数字（価格・ポイント倍率など）がない';
@@ -215,7 +222,7 @@ export async function writePost(item, ctx, { client = new Anthropic() } = {}) {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'low' },
-      system: buildSystemPrompt(persona, ctx.type),
+      system: buildSystemPrompt(persona, ctx.type, { prime: ctx.prime }),
       messages,
     });
     if (response.stop_reason === 'refusal') {
@@ -236,6 +243,7 @@ export async function writePost(item, ctx, { client = new Anthropic() } = {}) {
       type: ctx.type,
       saleName: ctx.sale?.name,
       hookStyle,
+      prime: ctx.prime,
     });
     if (!problem) return { ...post, hookStyle };
     console.log(`AIの文を使いません（${attempt}回目）：${problem}\n${text}`);
