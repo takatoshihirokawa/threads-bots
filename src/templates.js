@@ -32,6 +32,15 @@ export function postsSince(posted, type) {
 const postedThisMonth = (posted, type, kind, now) =>
   posted.some((p) => p.template_type === type && p.template_kind === kind && jstMonth(p.postedAt) === jstMonth(now));
 
+// 投稿が止まっていて月中のカレンダーの日（midDay）を飛ばしたか（2026-12-14 Muse の提案 P01）。
+// midDay より後〜midDay+7日までで、今月 midDay 以降の投稿がまだ1本もないときだけ true。
+// 再開後の最初の枠で、残りのセールだけの更新版を A型の代わりに1本出す（投稿数は増やさない）。
+export function missedMidCalendar(posted, midDay, now) {
+  const day = jst(now).getUTCDate();
+  if (day <= midDay || day > midDay + 7) return false;
+  return !posted.some((p) => jstMonth(p.postedAt) === jstMonth(now) && jst(p.postedAt).getUTCDate() >= midDay);
+}
+
 // 今月 A・B 型で紹介した商品（重複なし・新しい順）
 export function itemsThisMonth(posted, now) {
   const seen = new Set();
@@ -57,7 +66,7 @@ export function chooseTemplate({ posted, templates = {}, now = new Date(), exper
   }
   // 月中（mid_calendar_day）は、残りのセールだけを載せたカレンダーの更新版（2026-12-07 Muse の提案 P01）
   const midDay = t.C?.mid_calendar_day;
-  if (t.C?.enabled !== false && midDay && (forced === 'C-calendar-mid' || (!forced && jst(now).getUTCDate() === midDay && !postedThisMonth(posted, 'C', 'calendar_mid', now)))) {
+  if (t.C?.enabled !== false && midDay && (forced === 'C-calendar-mid' || (!forced && (jst(now).getUTCDate() === midDay || missedMidCalendar(posted, midDay, now)) && !postedThisMonth(posted, 'C', 'calendar_mid', now)))) {
     return { type: 'C', kind: 'calendar_mid' };
   }
   const topMin = t.C?.top_min ?? 3;

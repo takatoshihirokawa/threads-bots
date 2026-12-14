@@ -682,6 +682,24 @@ test('月中のカレンダー：15日に1回、終わったセールは載せ�
   assert.match(text, /5と0のつく日　15・20・25・30日/);
 });
 
+test('月中のカレンダー：投稿が止まって15日を飛ばしたら、再開後の最初の枠で1本だけ出す（2026-12-14 P01）', () => {
+  const templates = { C: { enabled: true, calendar_day: 1, mid_calendar_day: 15 } };
+  const resume = new Date('2026-12-17T07:00:00+09:00');
+  const beforeStop = [{ template_type: 'A', postedAt: '2026-12-08T03:22:00Z' }];
+  // 15日以降の投稿がない → 更新版
+  assert.deepEqual(chooseTemplate({ posted: beforeStop, templates, now: resume }), { type: 'C', kind: 'calendar_mid' });
+  // 出した後は A型に戻る
+  const after = [...beforeStop, { template_type: 'C', template_kind: 'calendar_mid', postedAt: '2026-12-16T22:10:00Z' }];
+  assert.equal(chooseTemplate({ posted: after, templates, now: resume }).type, 'A');
+  // 15日以降にふつうの投稿があれば（止まっていなければ）出さない
+  const normal = [...beforeStop, { template_type: 'A', postedAt: '2026-12-15T03:10:00Z' }];
+  assert.equal(chooseTemplate({ posted: normal, templates, now: resume }).type, 'A');
+  // 15日から8日以上たったら出さない
+  assert.equal(chooseTemplate({ posted: beforeStop, templates, now: new Date('2026-12-23T07:00:00+09:00') }).type, 'A');
+  // 15日より前は出さない
+  assert.equal(chooseTemplate({ posted: beforeStop, templates, now: new Date('2026-12-14T07:00:00+09:00') }).type, 'A');
+});
+
 test('20時台のA型は4行目に二択の質問（2026-12-07 P02）', () => {
   const item = normalize(raw());
   const base = '洗剤の詰め替え6個セットが2,980円\n重いのに玄関まで届く\n送料無料なのも助かる';
