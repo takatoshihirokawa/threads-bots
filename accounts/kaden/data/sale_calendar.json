@@ -27,8 +27,8 @@
     "store": "Yahoo!ショッピング",
     "name": "超PayPay祭",
     "start": "2026-12-18T00:00",
-    "date_only": true,
-    "summary": "最大21％付与の大型セール（終了日は未発表）",
-    "source_url": "https://shopping.yahoo.co.jp/promotion/campaign/blackfriday/"
+    "end": "2026-12-21T01:59",
+    "summary": "最大21％付与の大型セール",
+    "source_url": "https://shopping.yahoo.co.jp/promotion/sale/ppf/"
   }
 ]
