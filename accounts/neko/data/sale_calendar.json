@@ -30,5 +30,13 @@
     "end": "2026-12-21T01:59",
     "summary": "最大21％付与の大型セール",
     "source_url": "https://shopping.yahoo.co.jp/promotion/sale/ppf/"
+  },
+  {
+    "store": "Amazon",
+    "name": "スマイルSale 初売り",
+    "start": "2027-01-03T09:00",
+    "end": "2027-01-07T23:59",
+    "summary": "年始の5日間のセール",
+    "source_url": "https://www.amazon.co.jp/hatsuuri"
   }
 ]
